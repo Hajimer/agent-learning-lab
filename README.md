@@ -2,7 +2,7 @@
 
 从手写 Python Agent 循环出发，逐步学习 Go + Eino 框架、Agent 评测与可靠性，最终开展独立研究。
 
-**当前进度 · Phase 2**　Lab 01～03 已完成。下一步是 Lab 04，沿用构建产物查询场景，对照手写的 [runLoop](phase-2-agent-engineering/lab03/main.go) 和 Eino ReAct Agent，追踪框架如何管理消息、工具调用和终止条件。
+**当前进度 · Phase 2**　Lab 01～04 已结束。[Lab 04](phase-2-agent-engineering/lab04/main.go) 已完成 Eino ReAct Agent 与手写循环的对照。Lab 05 尚未开始，等待学习者指令。
 
 [Phase 2 学习指南](phase-2-agent-engineering/tutorial/PHASE2_GUIDE.md) · [实验与验收记录](phase-2-agent-engineering/tutorial/PROGRESS.md) · [学习笔记](phase-2-agent-engineering/notes/)
 

@@ -21,8 +21,8 @@ flowchart TD
     classDef done fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef next fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef obs fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    class A,B,C done
-    class D,E,F next
+    class A,B,C,D done
+    class E,F next
     class G,H,I obs
 ```
 
@@ -31,6 +31,7 @@ flowchart TD
 - Lab 01 用固定 Assistant 消息区分执行、结果关联和历史回填。
 - Lab 02 接入真实模型。WithTools、Generate、Invoke 后工具累计执行次数依次为 0、0、1。
 - Lab 03 真实模型运行一次，三次 Generate、两次 Invoke，历史长度最终为 6。能独立预测轨迹和第五轮的预算边界。参数定义与取值、Observation 如何进入下一次请求、模型与 Runtime 分工均经讲解，留到 Lab 04 独立迁移。
+- Lab 04 已完成一轮 ReAct 对照。预测与讲解补充的边界见验收记录。
 - 进度为本次复盘快照。后续实际验收以[验收记录](PROGRESS.md) 为准。
 
 ## 接下来每一步只解决一个问题
@@ -57,7 +58,7 @@ flowchart TD
 
 ## 可直接交给本地 Codex 的约定
 
-沿用本指南作为 Phase 2 的范围。每次开始前说明前一实验留下的具体问题、此次唯一变化和结束条件。学习者负责预测、解释及关键设计决策，Codex 负责实现、运行和调试。只补会阻碍当前理解的 Go 语法。区分实际观察、源码依据和推测。达到目标后更新 [PROGRESS.md](PROGRESS.md)，标明独立完成和讲解补充，停止扩展。其他问题进入候选列表。无需同时学习两套 Agent API、多智能体、分布式系统或完整观测平台。
+沿用本指南作为 Phase 2 的范围。每次开始前说明前一实验留下的具体问题、此次唯一变化和结束条件。学习者负责预测、解释及关键设计决策，Codex 负责实现、运行和调试。按阶段 AGENTS.md 聚焦 1～3 个新问题，明确要求讲解时直接补充。只补会阻碍当前理解的 Go 语法。区分实际观察、源码依据和推测。达到目标后更新 [PROGRESS.md](PROGRESS.md)，标明独立完成和讲解补充，停止扩展。其他问题进入候选列表。无需同时学习两套 Agent API、多智能体、分布式系统或完整观测平台。
 
 ## 转入 Phase 3
 

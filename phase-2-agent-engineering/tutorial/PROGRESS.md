@@ -77,10 +77,37 @@
 3. `InferTool` 推导的参数 Schema 与模型生成的具体 Arguments 有何区别。
 4. 模型决策、ToolsNode 执行与 Runtime 管理消息历史、循环及终止的职责边界。
 
+## Lab 04 · Eino ReAct Agent
+
+**已复盘并结束。** 一轮真实运行。学习者提交 Q1～Q5 预测后要求直接讲解，未提交运行后的独立复盘。以下仅将预测中已展示的能力计为独立证据。
+
+### 运行证据
+
+运行 `go run -mod=readonly ./lab04`。应用代码调用一次 `agent.Generate`。模型输入长度为 1、3、5，第三次输入角色依次为 User、Assistant、Tool、Assistant、Tool。两个工具各进入一次。下表中的调用 ID 仅保留末尾。
+
+| 模型调用 | 模型输出 | 工具执行及后续观察 |
+|---|---|---|
+| 1 | get_latest_build，project_name=demo-app，调用 ID …7q9b | 下一次输入的 Tool 消息带对应 ID，内容为 build_id=DSS76BMT42OMIHBNTEGDVG3552 |
+| 2 | get_build_artifact，build_id=DSS76BMT42OMIHBNTEGDVG3552，调用 ID …n514 | 下一次输入的 Tool 消息带对应 ID，内容为 artifact_name=demo-app-linux-arm64.tar.gz |
+| 3 | 无工具请求，回答包含 demo-app-linux-arm64.tar.gz | Agent 返回相同内容，正常退出 |
+
+### 独立预测与依据
+
+- 正确预测模型调用三次、两个工具各一次、输入长度与最后一次输入角色顺序、最终回答性质及无工具请求时正常结束。认识到 ReAct 封装了循环，模型不能单独控制程序。
+- 正确指出 build_id 为 string，参数定义无法提供随机值，值来自前一次查询的 Tool 消息。未独立解释完整传递过程。
+- 依据学习者查阅的文档，正确区分模型调用次数和步数，并判断本配置最多调用模型五次。未实测耗尽路径。
+
+### 讲解补充与纠正
+
+- **通用原理**　将应用层 Generate 预测为三次，实际一次任务包含三次模型调用。首次请求参数是 project_name。Assistant 的 ToolCall.ID 对应 Tool 的 ToolCallID，结果在 Content 中。运行时把请求与结果纳入下一次模型输入，模型生成新请求的 Arguments，执行组件解析后调用工具。配置可约束可用工具和预算，无法保证模型选择或参数正确。
+- **Eino 细节**　ToolsNodeConfig 保存配置。v0.9.24 的 react.NewAgent 读取工具描述、通过模型接口绑定并创建 ToolsNode。框架管理消息和分支。按本例串行路径推断，MaxStep=10 可容纳五次模型调用，正常回答前最多四次工具节点执行。若第五次仍请求工具，第十步可执行工具，下一步超限。一个工具节点可处理多个请求。
+- **证据边界**　消息配对、完整数据流、注册职责和预算边界均经导师补充，未再独立验证。单次成功不能证明参数传递始终正确。
+
 ## 扩展研究列表
 
 - 可选，未验证：Eino 是否存在基于 ToolCall ID 的去重机制？未进行相同 ID 的实验，不作为 Lab 01 验收条件，不自动继续。
+- Lab 04 · 评测与可靠性候选问题：相同模型调用预算下，如何区分参数传错、预算耗尽和正常返回但业务答案错误？本次未验证。
 
 ## 下一步
 
-Lab 04 计划沿用 Lab 03 的构建产物查询场景、相同的工具定义和用户请求，用 Eino ReAct Agent 替换手写循环。对照 `runLoop` 研究框架如何接管原有职责，并通过知识迁移验证上述四项内容。尚未开始实现，等待学习者指令。
+Lab 04 已结束。Lab 05 Graph 编排尚未开始，等待学习者明确指令。
