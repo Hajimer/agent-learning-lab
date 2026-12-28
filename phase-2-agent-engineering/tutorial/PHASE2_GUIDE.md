@@ -21,8 +21,8 @@ flowchart TD
     classDef done fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef next fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef obs fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    class A,B,C,D done
-    class E,F next
+    class A,B,C,D,E done
+    class F next
     class G,H,I obs
 ```
 
@@ -32,6 +32,7 @@ flowchart TD
 - Lab 02 接入真实模型。WithTools、Generate、Invoke 后工具累计执行次数依次为 0、0、1。
 - Lab 03 真实模型运行一次，三次 Generate、两次 Invoke，历史长度最终为 6。能独立预测轨迹和第五轮的预算边界。参数定义与取值、Observation 如何进入下一次请求、模型与 Runtime 分工均经讲解，留到 Lab 04 独立迁移。
 - Lab 04 已完成一轮 ReAct 对照。预测与讲解补充的边界见验收记录。
+- Lab 05 已结束。成功分支实测，拒绝分支按代码推断。
 - 进度为本次复盘快照。后续实际验收以[验收记录](PROGRESS.md) 为准。
 
 ## 接下来每一步只解决一个问题
