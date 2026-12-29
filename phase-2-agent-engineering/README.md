@@ -12,8 +12,9 @@
 | [Lab 04](lab04/main.go) | Eino ReAct Agent 与[模型观测](lab04/observe.go) | 真实模型 |
 | [Lab 05](lab05/main.go) | [Graph 编排与产物校验](lab05/graph.go) | 真实模型 |
 | [Lab 06](lab06/main.go) | State、Context 与[请求观测](lab06/observe.go) | 真实模型 |
+| [Lab 07](lab07/README.md) | [基线](lab07/main.go)与[盲故障诊断](lab07/round2/main.go) | 真实模型 |
 
-Lab 02～06 从环境变量或本目录的 `.env` 读取模型配置，字段见 [.env.example](.env.example)。保留已有配置。真实请求可能产生费用，在独立预测后运行。
+Lab 02～07 从环境变量或本目录的 `.env` 读取模型配置，字段见 [.env.example](.env.example)。保留已有配置。真实请求可能产生费用，在独立预测后运行。
 
 ## Lab 01 · 工具节点执行后，下一轮能看到什么？
 从 Phase 1 已掌握的工具循环出发。本次只观察工具节点与消息历史的边界。固定 Assistant 消息，真实调用 Eino 和本地只读字典。没有模型请求、密钥或模型费用。首次下载依赖需要联网。

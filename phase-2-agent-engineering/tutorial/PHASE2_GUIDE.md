@@ -21,9 +21,9 @@ flowchart TD
     classDef done fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef next fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef obs fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    class A,B,C,D,E,F done
-    class G next
-    class H,I obs
+    class A,B,C,D,E,F,G done
+    class H next
+    class I obs
 ```
 
 ## 已完成的基础
@@ -34,6 +34,7 @@ flowchart TD
 - Lab 04 已完成一轮 ReAct 对照。预测与讲解补充的边界见验收记录。
 - Lab 05 已结束。成功分支实测，拒绝分支按代码推断。
 - Lab 06 已结束。对照三次请求与本地状态，区分工具返回、历史保留和程序日志。
+- Lab 07 已结束。独立定位工具输出与下一轮模型输入之间的偏差，随后通过代码对照确认注入点。
 - 进度为本次复盘快照。后续实际验收以[验收记录](PROGRESS.md) 为准。
 
 ## 接下来每一步只解决一个问题

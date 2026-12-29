@@ -2,7 +2,7 @@
 
 从手写 Python Agent 循环出发，逐步学习 Go + Eino 框架、Agent 评测与可靠性，最终开展独立研究。
 
-**当前进度 · Phase 2**　Lab 01～06 已结束。[Lab 06](phase-2-agent-engineering/lab06/main.go) 对照了本地状态与模型请求。Lab 07 尚未开始。
+**当前进度 · Phase 2**　Lab 01～07 已结束。[Lab 07](phase-2-agent-engineering/lab07/README.md) 已完成基线复盘和盲故障诊断。Lab 08 尚未开始。
 
 [Phase 2 学习指南](phase-2-agent-engineering/tutorial/PHASE2_GUIDE.md) · [实验与验收记录](phase-2-agent-engineering/tutorial/PROGRESS.md) · [学习笔记](phase-2-agent-engineering/notes/)
 
