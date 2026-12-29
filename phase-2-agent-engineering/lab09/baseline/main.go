@@ -1,0 +1,134 @@
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"log"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/cloudwego/eino-ext/components/model/openai"
+	"github.com/cloudwego/eino/components/tool"
+	"github.com/cloudwego/eino/components/tool/utils"
+	"github.com/cloudwego/eino/compose"
+	"github.com/cloudwego/eino/flow/agent/react"
+)
+
+const (
+	question = "帮我查询项目 demo-app 最近一次构建生成的产物名称。"
+	maxSteps = 10
+)
+
+// 每次启动只执行一个任务，工具与校验器共用这份只读记录。
+type runState struct {
+	BuildID          string
+	ExpectedArtifact string
+	AuditID          string
+}
+
+func newRunState() runState {
+	return runState{
+		BuildID:          "B-90417",
+		ExpectedArtifact: "demo-app-linux-arm64-K7Q4M2NX.tar.gz",
+		AuditID:          rand.Text(),
+	}
+}
+
+type ProjectInput struct {
+	ProjectName string `json:"project_name"`
+}
+
+type BuildInput struct {
+	BuildID string `json:"build_id"`
+}
+
+func buildTools(store *policy) ([]tool.BaseTool, error) {
+	getLatest, err := utils.InferTool("get_latest_build", "按项目名称查询最近一次构建的 ID。", store.getLatestBuild)
+	if err != nil {
+		return nil, err
+	}
+
+	getArtifact, err := utils.InferTool("get_build_artifact", "按构建 ID 查询该构建生成的产物名称。", store.getBuildArtifact)
+	if err != nil {
+		return nil, err
+	}
+	return []tool.BaseTool{getLatest, getArtifact}, nil
+}
+
+func main() {
+	loadDotEnv(".env", "../.env")
+	ctx, cancel := context.WithTimeout(context.Background(), taskTimeout)
+	defer cancel()
+	state := newRunState()
+	run := &policy{state: state, retries: 2, started: time.Now()}
+
+	cfg := &openai.ChatModelConfig{
+		APIKey:  strings.TrimSpace(os.Getenv("OPENAI_API_KEY")),
+		BaseURL: strings.TrimSpace(os.Getenv("OPENAI_BASE_URL")),
+		Model:   strings.TrimSpace(os.Getenv("OPENAI_MODEL")),
+	}
+	if cfg.APIKey == "" || cfg.BaseURL == "" || cfg.Model == "" {
+		log.Fatal("请设置 OPENAI_API_KEY、OPENAI_BASE_URL 和 OPENAI_MODEL")
+	}
+	trace.id = state.AuditID
+	emit("run.start", fields{"scenario": "case-09", "retries": run.retries, "max_tools": maxTools, "max_models": maxModels, "question": question, "model": cfg.Model, "max_steps": maxSteps, "timeout_s": taskTimeout.Seconds(), "fixture": fields{"project": "demo-app", "build_id": state.BuildID, "artifact": state.ExpectedArtifact}})
+	chat, err := openai.NewChatModel(ctx, cfg)
+	if err != nil {
+		run.stop(err)
+	}
+	tools, err := buildTools(run)
+	if err != nil {
+		run.stop(err)
+	}
+	agent, err := react.NewAgent(ctx, &react.AgentConfig{
+		ToolCallingModel: observedModel{chat, run},
+		ToolsConfig:      compose.ToolsNodeConfig{Tools: tools},
+		MaxStep:          maxSteps,
+	})
+	if err != nil {
+		run.stop(err)
+	}
+
+	flow, err := buildGraph(ctx, agent, state)
+	if err != nil {
+		run.stop(err)
+	}
+	result, err := flow.Invoke(ctx, question)
+	if err != nil {
+		run.stop(err)
+	}
+	if err := ctx.Err(); err != nil {
+		run.stop(err)
+	}
+	run.finish(fields{"status": "completed", "success": result.Success, "result": result})
+}
+
+func loadDotEnv(paths ...string) {
+	for _, p := range paths {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(data), "\n") {
+			line = strings.TrimSpace(line)
+			if line == "" || strings.HasPrefix(line, "#") {
+				continue
+			}
+			line = strings.TrimPrefix(line, "export ")
+			key, val, ok := strings.Cut(line, "=")
+			if !ok {
+				continue
+			}
+			key = strings.TrimSpace(key)
+			val = strings.TrimSpace(val)
+			if len(val) >= 2 && ((val[0] == '"' && val[len(val)-1] == '"') || (val[0] == '\'' && val[len(val)-1] == '\'')) {
+				val = val[1 : len(val)-1]
+			}
+			if _, exists := os.LookupEnv(key); !exists {
+				_ = os.Setenv(key, val)
+			}
+		}
+		return
+	}
+}
