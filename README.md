@@ -2,7 +2,7 @@
 
 从手写 Python Agent 循环出发，逐步学习 Go + Eino 框架、Agent 评测与可靠性，最终开展独立研究。
 
-**当前进度 · Phase 2**　Lab 01～08 已结束。[Lab 08](phase-2-agent-engineering/lab08/policy.go) 已完成暂时性故障恢复与持续故障终止实验。Lab 09 尚未开始。
+**Phase 2 已验收**　Lab 01～09 已结束。[最终对照实验](phase-2-agent-engineering/lab09/README.md) 已归档。下一阶段为 Phase 3 · Agent Evaluation，尚未启动。
 
 [Phase 2 学习指南](phase-2-agent-engineering/tutorial/PHASE2_GUIDE.md) · [实验与验收记录](phase-2-agent-engineering/tutorial/PROGRESS.md) · [学习笔记](phase-2-agent-engineering/notes/)
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | Phase 1 · Agent Fundamentals | 工具调用、循环和执行保护如何工作？ | Lab 01～08 已验收 · [Python 实验](phase-1-agent-fundamentals/) · [学习记录](phase-1-agent-fundamentals/LEARNING_PROGRESS.md) |
 | Phase 1.5 · Knowledge Transfer | 能否把运行机制用于新的技术设计？ | 已在设计评审后结束 · [设计归档](phase-1.5-knowledge-transfer/DESIGN.md) |
-| Phase 2 · Agent Engineering | 如何理解、观测与控制框架化 Agent？ | 进行中 · [Go + Eino 实验](phase-2-agent-engineering/README.md) |
+| Phase 2 · Agent Engineering | 如何理解、观测与控制框架化 Agent？ | Lab 01～09 已验收 · [Go + Eino 实验](phase-2-agent-engineering/README.md) |
 | Phase 3 · Agent Evaluation | 如何建立可重复的评测实验？ | 规划中 |
 | Phase 4 · Agent Reliability | 如何研究失败机制与恢复策略？ | 规划中 |
 | Phase 5 · Independent Research | 如何独立开展研究并发表论文？ | 规划中 |
